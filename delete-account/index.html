@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Your Account — AstroMaster</title>
+  <meta name="description" content="How to permanently delete your AstroMaster account and all associated data.">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <span class="site-mark">✦</span>
+    <div>
+      <div class="site-title">AstroMaster</div>
+      <span class="site-subtitle">Vedic &amp; Western Astrology</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <h1>Delete Your Account</h1>
+    <p class="subtitle">Permanently remove your AstroMaster account and all associated data.</p>
+
+    <p class="lead">
+      You can delete your account from inside the app (instant) or by submitting a request below (we'll process it within 7 days).
+    </p>
+
+    <div class="callout warning">
+      <div class="callout-title">This is permanent</div>
+      <p>Deletion cannot be undone. Your profile, saved charts, preferences, purchase history, and sign-in account will all be permanently removed. Please make sure you have what you need before proceeding.</p>
+    </div>
+
+    <h2>Option 1 — Delete in-app (fastest, recommended)</h2>
+    <p>The in-app option is instant and gives you full control.</p>
+
+    <ol class="steps">
+      <li>Open the AstroMaster app on your Android device</li>
+      <li>Sign in if you aren't already</li>
+      <li>Go to the <strong>Profile</strong> tab (bottom right)</li>
+      <li>Tap <strong>Settings</strong> (gear icon)</li>
+      <li>Scroll to the <strong>Account</strong> section</li>
+      <li>Tap <strong>Delete account</strong></li>
+      <li>Type <code>DELETE</code> in the confirmation field</li>
+      <li>Tap <strong>Delete forever</strong></li>
+    </ol>
+
+    <p>Your account and all data are removed immediately. You'll be signed out of the app.</p>
+
+    <h2>Option 2 — Submit a web deletion request</h2>
+    <p>If you can't access the app for any reason (lost device, removed app, account locked), submit a request below and we'll process the deletion manually within 7 days.</p>
+
+    <form id="deletion-form" onsubmit="return submitDeletion(event)">
+      <div class="field">
+        <label for="email">Account email address <span style="color: var(--error)">*</span></label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+        <div class="field-hint">Must match the email you used to sign in to AstroMaster.</div>
+      </div>
+
+      <div class="field">
+        <label for="reason">Reason for deletion (optional)</label>
+        <textarea id="reason" name="reason" placeholder="Help us improve — why are you deleting your account? (Optional)"></textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Identity verification</div>
+        <p>For your security, we will email you from <strong>bhuwanenoch@gmail.com</strong> to confirm the request before processing. Reply to that email to confirm.</p>
+      </div>
+
+      <button type="submit" class="btn">Submit deletion request</button>
+    </form>
+
+    <h2>What gets deleted</h2>
+    <p>When your account is deleted (via either method), the following is removed:</p>
+    <ul>
+      <li><strong>Profile data</strong> — your name, date of birth, time of birth, birth location, gender, and any current location data</li>
+      <li><strong>Saved charts</strong> — every chart you've saved (including charts of other people, like partners or family)</li>
+      <li><strong>Preferences</strong> — ayanamsa, house system, language, kundli style, notification settings</li>
+      <li><strong>FCM tokens</strong> — push notification will stop arriving on all your devices</li>
+      <li><strong>Sign-in account</strong> — your Firebase Authentication record is deleted, revoking all sessions across devices</li>
+      <li><strong>Purchase history</strong> — records of any in-app purchases (note: this does not refund past purchases — those are handled by Google Play)</li>
+    </ul>
+
+    <h2>What may persist temporarily</h2>
+    <p>For up to 30 days after deletion, the following may persist before being permanently purged:</p>
+    <ul>
+      <li><strong>Backup snapshots</strong> — our database backups are retained for 30 days for disaster recovery. Your data is included in these but is not actively accessible. After 30 days, all backups containing your data are overwritten.</li>
+      <li><strong>Aggregated analytics</strong> — anonymous usage events you generated (with no identifiers) may persist in aggregated form indefinitely. These cannot be tied back to you.</li>
+      <li><strong>Cached interpretation outputs</strong> — anonymous text (with no identifying information) may persist in our LLM-output cache for up to 30 days.</li>
+    </ul>
+
+    <h2>About in-app purchases (Life Report)</h2>
+    <p>If you've purchased a Life Report PDF:</p>
+    <ul>
+      <li>The PDF file itself is removed from our servers when you delete your account</li>
+      <li>Your purchase record (transaction ID, date) is retained for 7 years as required by tax/financial regulations, with personally identifying information removed</li>
+      <li>Refunds are handled by Google Play, not by us. Visit <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play support</a> if you need a refund.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+
+    <h3>Can I recover my account after deleting it?</h3>
+    <p>No. There is no recovery mechanism. After deletion, you would need to create a new account with a fresh profile.</p>
+
+    <h3>How long does the web request take?</h3>
+    <p>We process web deletion requests within 7 business days. You'll get an email confirmation when the deletion is complete.</p>
+
+    <h3>What if I want to keep my data but unsubscribe from notifications?</h3>
+    <p>You don't need to delete your account. Go to Settings → Notifications and turn off the relevant toggles. Or disable AstroMaster notifications in your phone's system settings.</p>
+
+    <h3>Can I export my data before deleting?</h3>
+    <p>Yes. Email <a href="mailto:bhuwanenoch@gmail.com?subject=Data%20Export%20Request">bhuwanenoch@gmail.com</a> with the subject "Data Export Request" and we'll send you a JSON file containing all your stored data within 7 days, free of charge. This is also your right under GDPR / CCPA.</p>
+
+    <h3>What if I'm in the EU or California?</h3>
+    <p>You have the same rights as everyone, plus formal recourse if we don't honor your request. EU users can complain to their national data protection authority. California users can contact the California Privacy Protection Agency.</p>
+
+    <h2>Need help?</h2>
+    <p>If anything about this process is unclear or doesn't work, email us directly:</p>
+    <p><a href="mailto:bhuwanenoch@gmail.com?subject=Account%20Deletion%20Help" class="btn">Contact support</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>© 2026 Bhuwan Shrestha. All rights reserved.</div>
+    <div class="site-footer-nav">
+      <a href="../">Home</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="mailto:bhuwanenoch@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function submitDeletion(e) {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const reason = document.getElementById('reason').value.trim();
+
+  if (!email) return false;
+
+  const subject = encodeURIComponent('Account Deletion Request');
+  const body = encodeURIComponent(
+`Hello,
+
+I am requesting permanent deletion of my AstroMaster account.
+
+Account email: ${email}
+Reason (optional): ${reason || 'Not provided'}
+
+I understand:
+- All my profile data, saved charts, and preferences will be permanently deleted
+- This action cannot be undone
+- Identity verification may be required by reply email
+
+Please process my deletion request within 7 days as per your privacy policy.
+
+Thank you.`
+  );
+
+  window.location.href = `mailto:bhuwanenoch@gmail.com?subject=${subject}&body=${body}`;
+  return false;
+}
+</script>
+
+</body>
+</html>
